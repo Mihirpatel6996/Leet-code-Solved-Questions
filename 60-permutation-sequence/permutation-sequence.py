@@ -1,0 +1,26 @@
+class Solution:
+    def getPermutation(self, n: int, k: int) -> str:
+        fact = 1
+        numbers = []
+        for i in range(1, n):
+            fact *= i
+            numbers.append(i) 
+        numbers.append(n)
+
+        ans = ""
+        k = k - 1  # convert to 0-indexed
+
+        while True:
+            index = k//fact
+            ans += str(numbers[index])
+            numbers.pop(index)
+
+            if not numbers:
+                break
+            
+            k = k %fact
+            fact = fact//len(numbers)
+        
+        return ans
+
+        
