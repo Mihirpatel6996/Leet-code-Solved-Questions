@@ -1,3 +1,4 @@
+from functools import lru_cache
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
         t1= len(word1)
