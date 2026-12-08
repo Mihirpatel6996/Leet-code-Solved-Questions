@@ -1,18 +1,24 @@
 class Solution:
-    @staticmethod
-    def findsubsets(index,arr,temp,ansList):
-        ansList.append(temp.copy())
-        for i in range(index,len(arr)):
-            if i!= index and arr[i] == arr[i-1]:
-                continue
-            temp.append(arr[i])
-            Solution.findsubsets(i+1,arr,temp,ansList)
-            temp.pop()
 
     def subsetsWithDup(self, nums: list[int]) -> list[list[int]]:
+        n = len(nums)
         nums.sort()
-        ansList=[]
-        temp=[]
-        Solution.findsubsets(0,nums,temp,ansList)
-        return ansList
+        
+        def fun(index, path):
+            if index == n:
+                return [path.copy()]
+    
+            path.append(nums[index])
+            take = fun(index+1,path)
+            path.pop()
+
+            next_index = index+1
+
+            while next_index < n and nums[next_index] == nums[index]:
+                next_index +=1
+            
+            not_take = fun(next_index, path)
+            return take+not_take
+    
+        return fun(0,[])
         
